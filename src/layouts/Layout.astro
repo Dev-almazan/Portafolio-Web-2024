@@ -27,14 +27,16 @@ const { title } = Astro.props;
 		<ViewTransitions />
 	</head>
 	<body>
-		<Navbar />
-		<slot />
-		<Footer />
-		<script>
-			import "../assets/js/main.js";
-		</script>
-		<script>
-			import "@lottiefiles/dotlottie-wc";
-		</script>
+		<main>
+			<Navbar />
+			<slot />
+			<Footer />
+			<script>
+				import "../assets/js/main.js";
+			</script>
+			<script>
+				import "@lottiefiles/dotlottie-wc";
+			</script>
+		</main>
 	</body>
 </html>

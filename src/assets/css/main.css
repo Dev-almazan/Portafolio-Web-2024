@@ -25,7 +25,7 @@
 html[data-theme="dark"] {
     --color-theme: #e8eaea;
     --bg-principal: #2dc29b;
-    --bg-navbar: #edfffeb0;
+    --bg-navbar: #edfffe47;
     --color-texto: #082422;
     --color-texto-secondary: #030303;
     --color-texto-hover: var(--bg-principal);
@@ -53,9 +53,9 @@ html[data-theme="dark"] {
         --size-h2: 1.5rem;
         --size-h3: 1.3rem;
         --size-h4: 1.2rem;
-        --size-h5: 1rem;
+        --size-h5: .96rem;
         --size-p: .9rem;
-         --size-svg: var(--size-h3);
+         --size-svg: var(--size-h2);
     }
 
     
@@ -309,18 +309,28 @@ html {
         margin-bottom: 0;
         gap: 4rem;
     }
+
+       
 }
 
 
 /* Media Queries Móvil (max-width: 1200px) */
+
+@media (max-width: 1400px) {
+.barra_navegacion__theme__btn {
+      display: none;
+    }
+}
 @media (max-width: 1200px) {
-
-
+   
+.barra_navegacion__logo, .barra_navegacion__enlace {
+        font-size: var(--size-h4);
+    }
 
     .barra_navegacion__theme__btn {
         top: 100%;
         top: 21px;
-        right: 4rem;
+        right: 10rem;
         position: absolute;
         width: 60px !important;
         height:calc(var(--size-svg)  + 2px);
@@ -519,6 +529,8 @@ max-height: 600px;
 
 
 @media (max-width: 1000px) {
+
+
     .home__actions
     {
         display: grid;
@@ -548,8 +560,18 @@ max-height: 600px;
             max-height: 100%;
             height: 300px;
         }
+
+                .home__description {
+                    font-size: var(--size-h5);
+                }
 }
 
+@media (max-width: 800px) {
+ .barra_navegacion__theme__btn {
+     right: 4rem;
+     display: flex;
+ }
+}
 /* ==========================================
 ACERCA SECTION
    ========================================== */
