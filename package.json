@@ -12,7 +12,6 @@
   "dependencies": {
     "@astrojs/node": "^8.0.0",
     "@lottiefiles/dotlottie-wc": "^0.9.24",
-    "astro": "^4.3.3",
-    "my-portafolio-web": "file:"
+    "astro": "^4.3.3"
   }
 }
