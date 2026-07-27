@@ -17,7 +17,7 @@ RUN chmod -R +x node_modules/.bin
 RUN npm run build
 
 # ----------------------------------------------------------------------
-# Etapa 2: Servidor en producción (El resto se queda igual)
+# Etapa 2: Servidor en producción
 # ----------------------------------------------------------------------
 FROM node:20-slim AS runner
 WORKDIR /app
