@@ -1,0 +1,314 @@
+<section class="css-demo" aria-labelledby="css-demo-title">
+	<div class="css-demo__panel css-demo__controls">
+		<h3 id="css-demo-title">Laboratorio de variables CSS</h3>
+
+		<label class="css-demo__control" for="css-demo-color">
+			<span>Color primario</span>
+			<input
+				id="css-demo-color"
+				type="color"
+				value="#0f62fe"
+				data-css-demo-color
+			/>
+		</label>
+
+		<label class="css-demo__control" for="css-demo-radius">
+			<span>
+				Radio:
+				<strong data-css-demo-radius-value>12px</strong>
+			</span>
+			<input
+				id="css-demo-radius"
+				type="range"
+				min="0"
+				max="32"
+				value="12"
+				data-css-demo-radius
+			/>
+		</label>
+
+		<label class="css-demo__control" for="css-demo-spacing">
+			<span>
+				Espaciado:
+				<strong data-css-demo-spacing-value>20px</strong>
+			</span>
+			<input
+				id="css-demo-spacing"
+				type="range"
+				min="12"
+				max="36"
+				value="20"
+				data-css-demo-spacing
+			/>
+		</label>
+
+		<button
+			type="button"
+			class="css-demo__reset"
+			data-css-demo-reset
+		>
+			Restablecer
+		</button>
+	</div>
+
+	<div class="css-demo__panel css-demo__preview" data-css-demo-preview>
+		<div class="css-demo__toolbar">
+			<span>Vista previa</span>
+			<button
+				type="button"
+				class="css-demo__theme"
+				data-css-demo-theme
+				aria-label="Cambiar modo claro u oscuro"
+			>
+				Modo oscuro
+			</button>
+		</div>
+
+		<article class="css-demo__card">
+			<span class="css-demo__badge">VARIABLE ACTIVA</span>
+			<h4>Diseña una vez. Escala después.</h4>
+			<p>
+				Los controles actualizan variables CSS y toda la tarjeta cambia
+				en tiempo real.
+			</p>
+			<button type="button" class="css-demo__button">
+				Acción principal
+			</button>
+		</article>
+	</div>
+</section>
+
+<script>
+	function inicializarDemoVariablesCss() {
+		const demos = document.querySelectorAll(".css-demo");
+
+		demos.forEach((demo) => {
+			const preview = demo.querySelector("[data-css-demo-preview]");
+			const color = demo.querySelector("[data-css-demo-color]");
+			const radius = demo.querySelector("[data-css-demo-radius]");
+			const spacing = demo.querySelector("[data-css-demo-spacing]");
+			const radiusValue = demo.querySelector("[data-css-demo-radius-value]");
+			const spacingValue = demo.querySelector("[data-css-demo-spacing-value]");
+			const themeButton = demo.querySelector("[data-css-demo-theme]");
+			const resetButton = demo.querySelector("[data-css-demo-reset]");
+
+			if (!preview || !color || !radius || !spacing) return;
+
+			const actualizar = () => {
+				const colorValue = color.value;
+				const radiusValueText = `${radius.value}px`;
+				const spacingValueText = `${spacing.value}px`;
+
+				preview.style.setProperty("--demo-color", colorValue);
+				preview.style.setProperty("--demo-radius", radiusValueText);
+				preview.style.setProperty("--demo-spacing", spacingValueText);
+
+				radiusValue.textContent = radiusValueText;
+				spacingValue.textContent = spacingValueText;
+			};
+
+			color.addEventListener("input", actualizar);
+			radius.addEventListener("input", actualizar);
+			spacing.addEventListener("input", actualizar);
+
+			themeButton?.addEventListener("click", () => {
+				const dark = preview.classList.toggle("css-demo__preview--dark");
+				themeButton.textContent = dark ? "Modo claro" : "Modo oscuro";
+				themeButton.setAttribute(
+					"aria-pressed",
+					dark ? "true" : "false",
+				);
+			});
+
+			resetButton?.addEventListener("click", () => {
+				color.value = "#0f62fe";
+				radius.value = "12";
+				spacing.value = "20";
+				preview.classList.remove("css-demo__preview--dark");
+				themeButton.textContent = "Modo oscuro";
+				themeButton.setAttribute("aria-pressed", "false");
+				actualizar();
+			});
+
+			actualizar();
+		});
+	}
+
+	document.addEventListener("astro:page-load", inicializarDemoVariablesCss);
+</script>
+
+<style>
+	.css-demo {
+		--demo-surface: #ffffff;
+		--demo-text: #15202a;
+		--demo-border: #d6dee4;
+		--demo-muted: #64748b;
+		--demo-color: #0f62fe;
+		--demo-radius: 12px;
+		--demo-spacing: 20px;
+
+		display: grid;
+		grid-template-columns: minmax(220px, 280px) 1fr;
+		overflow: hidden;
+		margin: 1.5rem 0 2.5rem;
+		border: 1px solid rgba(10, 133, 123, 0.45);
+		border-radius: 16px;
+		background: var(--bg-navbar);
+	}
+
+	.css-demo__panel {
+		padding: clamp(1rem, 3vw, 1.5rem);
+	}
+
+	.css-demo__controls {
+		border-right: 1px solid rgba(232, 234, 234, 0.16);
+	}
+
+	.css-demo__controls h3 {
+		margin: 0 0 1.25rem;
+		font-size: 1.1rem;
+	}
+
+	.css-demo__control {
+		display: grid;
+		gap: 0.65rem;
+		margin-bottom: 1.15rem;
+		font-size: 0.9rem;
+	}
+
+	.css-demo__control span {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.css-demo__control input[type="color"] {
+		width: 100%;
+		height: 44px;
+		border: 1px solid var(--demo-border);
+		border-radius: 8px;
+		background: var(--demo-surface);
+		cursor: pointer;
+	}
+
+	.css-demo__control input[type="range"] {
+		width: 100%;
+		accent-color: var(--demo-color);
+	}
+
+	.css-demo__reset,
+	.css-demo__theme,
+	.css-demo__button {
+		border: 0;
+		font-family: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.css-demo__reset,
+	.css-demo__theme {
+		min-height: 44px;
+		padding: 0.65rem 0.85rem;
+		border: 1px solid var(--demo-border);
+		border-radius: 8px;
+		background: transparent;
+		color: inherit;
+	}
+
+	.css-demo__reset {
+		width: 100%;
+	}
+
+	.css-demo__preview {
+		min-width: 0;
+		border-radius: 0;
+		background: var(--demo-surface);
+		color: var(--demo-text);
+		transition:
+			background-color 220ms ease,
+			color 220ms ease;
+	}
+
+	.css-demo__preview--dark {
+		--demo-surface: #111827;
+		--demo-text: #f8fafc;
+		--demo-border: #4b5563;
+		--demo-muted: #b5c1d3;
+	}
+
+	.css-demo__toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.25rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+	}
+
+	.css-demo__theme {
+		color: var(--demo-text);
+	}
+
+	.css-demo__card {
+		padding: var(--demo-spacing);
+		border: 1px solid var(--demo-border);
+		border-radius: var(--demo-radius);
+		background: var(--demo-surface);
+		box-shadow: 0 14px 35px rgb(15 23 42 / 12%);
+		transition:
+			padding 180ms ease,
+			border-radius 180ms ease,
+			box-shadow 180ms ease;
+	}
+
+	.css-demo__badge {
+		display: inline-block;
+		margin-bottom: 0.75rem;
+		padding: 0.35rem 0.55rem;
+		border-radius: 999px;
+		background: var(--demo-color);
+		color: #ffffff;
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+	}
+
+	.css-demo__card h4 {
+		margin: 0 0 0.65rem;
+		font-size: clamp(1.15rem, 3vw, 1.55rem);
+	}
+
+	.css-demo__card p {
+		margin: 0 0 1rem;
+		color: var(--demo-muted);
+		line-height: 1.6;
+	}
+
+	.css-demo__button {
+		min-height: 44px;
+		padding: 0.7rem 1rem;
+		border-radius: calc(var(--demo-radius) * 0.65);
+		background: var(--demo-color);
+		color: #ffffff;
+		transition:
+			filter 180ms ease,
+			transform 180ms ease;
+	}
+
+	.css-demo__button:hover {
+		filter: brightness(0.88);
+		transform: translateY(-2px);
+	}
+
+	@media (max-width: 700px) {
+		.css-demo {
+			grid-template-columns: 1fr;
+		}
+
+		.css-demo__controls {
+			border-right: 0;
+			border-bottom: 1px solid rgba(232, 234, 234, 0.16);
+		}
+	}
+</style>

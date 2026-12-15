@@ -139,10 +139,154 @@ function InicizalizarCopys() {
 document.addEventListener("astro:page-load", () => {
 	inicializarNavbar();
 	inicializarTema();
-	InicizalizarCopys()
+	InicizalizarCopys();
+	inicializarCopiasDeCodigo();
+	inicializarCarruselNotasHome();
 });
 
+inicializarCarruselNotasHome();
 
+function inicializarCarruselNotasHome() {
+	document.querySelectorAll("[data-home-blog-carousel]").forEach((carrusel) => {
+		if (carrusel.dataset.inicializado === "true") return;
 
+		const contenedor = carrusel.parentElement;
+		const viewport = carrusel.querySelector("[data-home-carousel-viewport]");
+		const slides = Array.from(
+			carrusel.querySelectorAll("[data-home-carousel-slide]"),
+		);
+		const anterior = contenedor?.querySelector("[data-home-carousel-previous]");
+		const siguiente = contenedor?.querySelector("[data-home-carousel-next]");
+		const indicadores = Array.from(
+			contenedor?.querySelectorAll("[data-home-carousel-indicator]") || [],
+		);
+		const estado = contenedor?.querySelector("[data-home-carousel-status]");
 
+		if (!contenedor || !viewport || slides.length === 0 || !anterior || !siguiente || !estado) {
+			return;
+		}
+
+		carrusel.dataset.inicializado = "true";
+		let indiceActual = 0;
+		let framePendiente = false;
+
+		const actualizarEstado = () => {
+			const centroViewport =
+				viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+
+			indiceActual = slides.reduce((indiceMasCercano, slide, indice) => {
+				const rect = slide.getBoundingClientRect();
+				const centroSlide = rect.left + rect.width / 2;
+				const rectCercano = slides[indiceMasCercano].getBoundingClientRect();
+				const centroCercano = rectCercano.left + rectCercano.width / 2;
+
+				return Math.abs(centroSlide - centroViewport) <
+					Math.abs(centroCercano - centroViewport)
+					? indice
+					: indiceMasCercano;
+			}, 0);
+
+			anterior.disabled = indiceActual === 0;
+			siguiente.disabled = indiceActual === slides.length - 1;
+			estado.textContent = `Nota ${indiceActual + 1} de ${slides.length}`;
+
+			indicadores.forEach((indicador, indice) => {
+				const activo = indice === indiceActual;
+				indicador.classList.toggle(
+					"home-blog__indicator--active",
+					activo,
+				);
+
+				if (activo) {
+					indicador.setAttribute("aria-current", "true");
+				} else {
+					indicador.removeAttribute("aria-current");
+				}
+			});
+		};
+
+		const irANota = (indice) => {
+			const indiceDestino = Math.max(0, Math.min(indice, slides.length - 1));
+			const reducirMovimiento = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			).matches;
+			const viewportLeft = viewport.getBoundingClientRect().left;
+			const slideLeft =
+				viewport.scrollLeft +
+				slides[indiceDestino].getBoundingClientRect().left -
+				viewportLeft;
+
+			viewport.scrollTo({
+				left: slideLeft,
+				behavior: reducirMovimiento ? "auto" : "smooth",
+			});
+		};
+
+		anterior.addEventListener("click", () => irANota(indiceActual - 1));
+		siguiente.addEventListener("click", () => irANota(indiceActual + 1));
+		indicadores.forEach((indicador) => {
+			indicador.addEventListener("click", () => {
+				irANota(Number(indicador.dataset.homeCarouselIndicator));
+			});
+		});
+
+		viewport.addEventListener("scroll", () => {
+			if (framePendiente) return;
+
+			framePendiente = true;
+			window.requestAnimationFrame(() => {
+				actualizarEstado();
+				framePendiente = false;
+			});
+		});
+
+		actualizarEstado();
+	});
+}
+
+function inicializarCopiasDeCodigo() {
+	const bloques = document.querySelectorAll(".blog-post__content pre");
+
+	bloques.forEach((bloque) => {
+		if (bloque.closest(".blog-code")) return;
+
+		const contenedor = document.createElement("div");
+		contenedor.className = "blog-code";
+
+		const boton = document.createElement("button");
+		boton.type = "button";
+		boton.className = "blog-code__button";
+		boton.textContent = "Copiar";
+		boton.setAttribute("aria-label", "Copiar código");
+
+		bloque.parentNode?.insertBefore(contenedor, bloque);
+		contenedor.appendChild(boton);
+		contenedor.appendChild(bloque);
+
+		boton.addEventListener("click", async () => {
+			const codigo = bloque.textContent || "";
+
+			try {
+				await navigator.clipboard.writeText(codigo);
+			} catch {
+				const auxiliar = document.createElement("textarea");
+				auxiliar.value = codigo;
+				auxiliar.style.position = "fixed";
+				auxiliar.style.opacity = "0";
+				document.body.appendChild(auxiliar);
+				auxiliar.select();
+				document.execCommand("copy");
+				auxiliar.remove();
+			}
+
+			boton.textContent = "Copiado";
+			boton.classList.add("blog-code__button--copiado");
+
+			window.setTimeout(() => {
+				boton.textContent = "Copiar";
+				boton.classList.remove("blog-code__button--copiado");
+			}, 1800);
+		});
+	});
+}
 

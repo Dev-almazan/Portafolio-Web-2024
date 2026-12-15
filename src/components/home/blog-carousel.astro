@@ -1,0 +1,292 @@
+---
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+const formatter = new Intl.DateTimeFormat("es-MX", {
+	year: "numeric",
+	month: "long",
+	day: "numeric",
+	timeZone: "UTC",
+});
+---
+
+{posts.length > 0 && (
+	<section class="home-blog" aria-labelledby="home-blog-title">
+		<div class="home-blog__container">
+			<div class="home-blog__heading">
+				<div>
+					<h2 id="home-blog-title">Notas recientes</h2>
+				</div>
+				<div class="home-blog__controls">
+					<button
+						class="home-blog__arrow"
+						type="button"
+						data-home-carousel-previous
+						aria-label="Ver nota anterior"
+						disabled
+					>
+						<span aria-hidden="true">←</span>
+					</button>
+					<button
+						class="home-blog__arrow"
+						type="button"
+						data-home-carousel-next
+						aria-label="Ver nota siguiente"
+						disabled={posts.length < 2}
+					>
+						<span aria-hidden="true">→</span>
+					</button>
+				</div>
+			</div>
+
+			<div
+				class="home-blog__carousel"
+				data-home-blog-carousel
+				role="region"
+				aria-roledescription="carrusel"
+				aria-label="Notas recientes del blog"
+			>
+				<div class="home-blog__viewport" data-home-carousel-viewport>
+					{posts.map((post, index) => (
+						<article
+							class="home-blog__slide"
+							data-home-carousel-slide
+							role="group"
+							aria-roledescription="diapositiva"
+							aria-label={`${index + 1} de ${posts.length}`}
+						>
+							<div class="home-blog__meta">
+								<time datetime={post.data.pubDate.toISOString()}>
+									{formatter.format(post.data.pubDate)}
+								</time>
+								{post.data.tags[0] && (
+									<span class="home-blog__tag">{post.data.tags[0]}</span>
+								)}
+							</div>
+							<h3>{post.data.title}</h3>
+							<p>{post.data.description}</p>
+							<a class="__button button--primary" href={`/blog/${post.slug}`}>
+								Leer nota
+								<span aria-hidden="true">→</span>
+							</a>
+						</article>
+					))}
+				</div>
+			</div>
+
+			<div class="home-blog__footer">
+				<div class="home-blog__indicators" aria-label="Seleccionar nota">
+					{posts.map((post, index) => (
+						<button
+							type="button"
+							class:list={[
+								"home-blog__indicator",
+								{ "home-blog__indicator--active": index === 0 },
+							]}
+							data-home-carousel-indicator={index}
+							aria-label={`Ir a la nota ${index + 1}: ${post.data.title}`}
+							aria-current={index === 0 ? "true" : undefined}
+						/>
+					))}
+				</div>
+				<p class="home-blog__status" data-home-carousel-status aria-live="polite">
+					Nota 1 de {posts.length}
+				</p>
+				<a class="home-blog__all" href="/blog">Ver todas las notas</a>
+			</div>
+		</div>
+	</section>
+)}
+
+<style>
+	.home-blog {
+		padding: 3rem var(--pl-interfaz) 5rem;
+	}
+
+	.home-blog__container {
+		width: 100%;
+		max-width: var(--max-interfaz);
+		margin: 0 auto;
+	}
+
+	.home-blog__heading,
+	.home-blog__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.home-blog__heading {
+		margin-bottom: 1.25rem;
+	}
+
+	.home-blog__eyebrow {
+		display: inline-block;
+		margin-bottom: 0.4rem;
+		color: var(--bg-principal);
+		font-size: var(--size-p);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.home-blog__heading h2 {
+		margin-bottom: 0.5rem;
+		font-size: var(--size-h2);
+	}
+
+	.home-blog__heading p {
+		line-height: 1.6;
+		opacity: 0.82;
+	}
+
+	.home-blog__controls {
+		display: flex;
+		flex-shrink: 0;
+		gap: 0.5rem;
+	}
+
+	.home-blog__arrow {
+		display: grid;
+		width: 44px;
+		height: 44px;
+		place-items: center;
+		border: 1px solid var(--bg-principal);
+		border-radius: 50%;
+		background: var(--bg-navbar);
+		color: var(--color-texto);
+		cursor: pointer;
+		font-size: 1.25rem;
+	}
+
+	.home-blog__arrow:hover:not(:disabled) {
+		background: var(--bg-principal);
+		color: var(--color-texto-secondary);
+	}
+
+	.home-blog__arrow:disabled {
+		cursor: not-allowed;
+		opacity: 0.4;
+	}
+
+	.home-blog__viewport {
+		display: flex;
+		overflow-x: auto;
+		border: 1px solid rgba(10, 133, 123, 0.35);
+		border-radius: 16px;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	.home-blog__viewport::-webkit-scrollbar {
+		display: none;
+	}
+
+	.home-blog__slide {
+		display: flex;
+		min-width: 100%;
+		min-height: 280px;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: clamp(1.5rem, 5vw, 3rem);
+		scroll-snap-align: start;
+		background:
+			radial-gradient(ellipse at 90% 10%, rgba(10, 133, 123, 0.22), transparent 55%),
+			var(--bg-navbar);
+	}
+
+	.home-blog__meta {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
+		font-size: var(--size-p);
+		opacity: 0.82;
+	}
+
+	.home-blog__tag {
+		padding: 0.3rem 0.75rem;
+		border: 1px solid var(--bg-principal);
+		border-radius: 999px;
+		background: rgba(10, 133, 123, 0.18);
+		font-size: 0.78rem;
+		font-weight: 700;
+	}
+
+	.home-blog__slide h3 {
+		max-width: 760px;
+		margin: 0 0 0.75rem;
+		font-size: var(--size-h3);
+	}
+
+	.home-blog__slide p {
+		max-width: 760px;
+		margin: 0 0 1.5rem;
+		line-height: 1.7;
+		opacity: 0.88;
+	}
+
+	.home-blog__footer {
+		justify-content: flex-start;
+		margin-top: 1rem;
+	}
+
+	.home-blog__indicators {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.home-blog__indicator {
+		width: 10px;
+		height: 10px;
+		padding: 0;
+		border: 0;
+		border-radius: 999px;
+		background: var(--color-texto);
+		cursor: pointer;
+		opacity: 0.35;
+		transition: width 180ms ease, opacity 180ms ease, background-color 180ms ease;
+	}
+
+	.home-blog__indicator--active {
+		width: 28px;
+		background: var(--bg-principal);
+		opacity: 1;
+	}
+
+	.home-blog__status {
+		margin-right: auto;
+		font-size: 0.85rem;
+		opacity: 0.75;
+	}
+
+	.home-blog__all {
+		color: var(--color-texto);
+		font-weight: 700;
+	}
+
+	.home-blog__all:hover {
+		color: var(--bg-principal);
+	}
+
+	@media (max-width: 600px) {
+		.home-blog {
+			padding-top: 2rem;
+		}
+
+		.home-blog__heading {
+			align-items: flex-start;
+		}
+
+		.home-blog__footer {
+			flex-wrap: wrap;
+		}
+	}
+</style>

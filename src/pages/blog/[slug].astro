@@ -1,0 +1,52 @@
+---
+export const prerender = true;
+
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+	const posts = await getCollection("blog");
+
+	return posts.map((post) => ({
+		params: { slug: post.slug },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const formatter = new Intl.DateTimeFormat("es-MX", {
+	year: "numeric",
+	month: "long",
+	day: "numeric",
+	timeZone: "UTC",
+});
+---
+
+<Layout title={`${post.data.title} | Dev Almazán`}>
+	<article class="blog-post">
+		<div class="blog-post__container">
+			<a class="blog-post__back" href="/blog" aria-label="Volver al blog">
+				← Volver al blog
+			</a>
+
+			<header class="blog-post__header">
+				<div class="blog-post__tags">
+					{post.data.tags.map((tag) => (
+						<span class="blog__tag">{tag}</span>
+					))}
+				</div>
+				<h1>{post.data.title}</h1>
+				<p class="blog-post__description">{post.data.description}</p>
+				<time datetime={post.data.pubDate.toISOString()}>
+					{formatter.format(post.data.pubDate)}
+				</time>
+			</header>
+
+			<div class="blog-post__content">
+				<Content />
+			</div>
+		</div>
+	</article>
+</Layout>
