@@ -1,13 +1,18 @@
 ---
 import proyectos from "./data.json";
+
+const proyectosOcultos = new Set(["11", "3", "5"]);
+const proyectosVisibles = proyectos.filter(
+	(data) => !proyectosOcultos.has(data.id),
+);
 ---
 
 <section class="proyectos">
 	<div class="proyectos__container">
-		<h1 class="proyectos__title">Proyectos Web</h1>
+		<h1 class="proyectos__title">Proyectos web</h1>
 		<div class="proyectos__grid">
 			{
-				proyectos.map((data) => (
+				proyectosVisibles.map((data) => (
 					<article class="proyectos__card">
 						<h5 class="proyectos__card-title">{data.name}</h5>
 
@@ -41,7 +46,7 @@ import proyectos from "./data.json";
 										target="_blank"
 										title="Ver código"
 									>
-										GIT
+										Código
 										<svg
 											xmlns="http://www.w3.org/2000/svg"
 											width="30"
@@ -61,9 +66,9 @@ import proyectos from "./data.json";
 										href={data.url}
 										class="__button button--secondary"
 										target="_blank"
-										title="Ver demo"
+										title="Ver demostración"
 									>
-										PREVIEW
+										Ver demo
 										<svg
 											xmlns="http://www.w3.org/2000/svg"
 											width="30"
