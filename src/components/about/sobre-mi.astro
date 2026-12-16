@@ -1,40 +1,60 @@
+---
+import profilePhoto from "../../media/ernesto.webp";
+---
+
 <section class="acerca">
 	<div class="acerca__container">
 		<div class="acerca__content">
-			<h1 class="acerca__title">
-				¡Hola! <span class="acerca__name">Soy Ernesto Almazán</span>
-			</h1>
-			<h5 class="acerca__subtitle">
-				Actualmente me especializo en construir aplicaciones desde cero,
-				diseñando el frontend y programando APIs REST para la
-				comunicación bajo el modelo cliente-servidor, además de
-				gestionar la persistencia de datos en bases de datos
-				relacionales y no relacionales.
-			</h5>
+			<div class="acerca__profile">
+				<img
+					class="acerca__portrait"
+					src={profilePhoto.src}
+					alt="Retrato de Ernesto Almazán"
+					width={profilePhoto.width}
+					height={profilePhoto.height}
+				/>
+				<div class="acerca__identity">
+					<h1 class="acerca__title acerca__title--intro">
+						¡Hola!{" "}
+						<span class="acerca__name">Soy Ernesto Almazán</span>
+					</h1>
+					<p class="acerca__role">Desarrollador web full stack</p>
+				</div>
+			</div>
+			<p class="acerca__subtitle">
+				Soy licenciado en Informática y cuento con la certificación
+				Associate Cloud Engineer lo que me permite no solo desarrollar,
+				sino también desplegar, escalar y administrar aplicaciones sobre
+				infraestructura en la nube.. Actualmente me especializo en
+				construir aplicaciones desde cero, diseñando el frontend y
+				programando APIs REST para la comunicación bajo el modelo
+				cliente-servidor, además de gestionar la persistencia de datos
+				en bases de datos relacionales y no relacionales.
+			</p>
 			<p>
 				<strong>💡 Mis principales pilares y logros recientes:</strong>
 			</p>
 			<ul>
 				<li>
-					<strong>Cloud e Infraestructura:</strong> Administración de servicios
-					de GCP para desplegar aplicaciones en producción.
+					<strong>Cloud e Infraestructura:</strong> Administración de
+					servicios de GCP para desplegar aplicaciones en producción.
 				</li>
 				<li>
-					<strong>Frontend:</strong> Migración y desarrollo desde cero de
-					más de 100 landing pages de Hubspot a Astro.
+					<strong>Frontend:</strong> Migración y desarrollo desde cero
+					de más de 100 landing pages de Hubspot a Astro.
 				</li>
 				<li>
-					<strong>Backend y Datos:</strong> Desarrollo de api rest para
-					la comunicación entre sistemas, administración y normalización
-					de bases de datos utilizando MySQL y MongoDB.
+					<strong>Backend y Datos:</strong> Desarrollo de api rest
+					para la comunicación entre sistemas, administración y
+					normalización de bases de datos utilizando MySQL y MongoDB.
 				</li>
 			</ul>
 
 			<p>
-				<strong
-					>⭐ He colaborado en compañias como Aliat Universidades,
-					anteriormente en ManpowerGroup y SKY Mexico.</strong
-				>
+				<strong>
+					⭐ He colaborado en compañias como Aliat Universidades,
+					anteriormente en ManpowerGroup y SKY Mexico.
+				</strong>
 			</p>
 
 			<h1 class="acerca__title">

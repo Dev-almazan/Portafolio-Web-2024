@@ -633,6 +633,44 @@ ACERCA SECTION
     text-align: center;
 }
 
+.acerca__profile {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    width: min(100%, 62rem);
+    margin: 0 auto;
+}
+
+.acerca__portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 38%;
+    border: 3px solid var(--bg-principal);
+    border-radius: 50%;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+}
+
+.acerca__identity {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.acerca__title--intro {
+    font-size: clamp(1.75rem, 3.2vw, var(--size-h1));
+    text-align: left;
+}
+
+.acerca__role {
+    color: var(--bg-principal);
+    font-size: var(--size-h3);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
 .acerca__name {
     color: var(--bg-principal);
     background: linear-gradient(135deg, var(--bg-principal), #2dd4bf);
@@ -776,6 +814,23 @@ ACERCA SECTION
 {
     padding: var(--pt-interfaz) var(--pl-interfaz) calc(var(--pt-interfaz) - 4rem)  var(--pl-interfaz);
 }
+}
+
+@media (max-width: 768px) {
+    .acerca__profile {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 1.25rem;
+        text-align: center;
+    }
+
+    .acerca__portrait {
+        width: min(55vw, 13rem);
+    }
+
+    .acerca__title--intro {
+        text-align: center;
+    }
 }
 .proyectos {
     box-sizing: border-box;
